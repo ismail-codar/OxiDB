@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/aggregation/layout,_N_T_/aggregation/page,_N_T_/aggregation/"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/aggregation/__PAGE__",
+    "/aggregation",
+    "/_index",
+    "/_head"
+  ]
+}

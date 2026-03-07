@@ -1,0 +1,188 @@
+<!DOCTYPE html><!--o8J6rcqUampktaT_yASiF--><html lang="en"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="/_next/static/chunks/ece3d7796dc8b52d.css" data-precedence="next"/><link rel="preload" as="script" fetchPriority="low" href="/_next/static/chunks/1104cc3c09ef933a.js"/><script src="/_next/static/chunks/f2f58a7e93290fbb.js" async=""></script><script src="/_next/static/chunks/0d1bcf8db95909b4.js" async=""></script><script src="/_next/static/chunks/turbopack-de4d0f2a8aeed512.js" async=""></script><script src="/_next/static/chunks/22862419c937b92e.js" async=""></script><script src="/_next/static/chunks/ff1a16fafef87110.js" async=""></script><script src="/_next/static/chunks/d2be314c3ece3fbe.js" async=""></script><title>Changelog | OxiDB</title><meta name="description" content="All notable changes to OxiDB, organized by version."/><meta name="keywords" content="database,document database,nosql,embedded database,rust,json,sql,full-text search,vector search,transactions"/><meta property="og:title" content="OxiDB - Fast Versatile Document Database"/><meta property="og:description" content="A fast, versatile document database."/><meta property="og:url" content="https://oxidb.baltavista.com/"/><meta property="og:site_name" content="OxiDB"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary"/><meta name="twitter:title" content="OxiDB - Fast Versatile Document Database"/><meta name="twitter:description" content="A fast, versatile document database."/><script src="/_next/static/chunks/a6dad97d9634a72d.js" noModule=""></script></head><body><div hidden=""><!--$--><!--/$--></div><nav class="nav"><div class="container nav-inner"><a class="logo" href="/">Oxi<span>DB</span></a><div class="nav-links"><a class="" href="/downloads/">Downloads</a><a class="" href="/features/">Features</a><a class="" href="/quickstart/">Quick Start</a><a class="" href="/docs/">Docs</a><a class="" href="/queries/">Queries</a><a class="" href="/updates/">Updates</a><a class="" href="/aggregation/">Aggregation</a><a class="" href="/indexes/">Indexes</a><a class="" href="/transactions/">Transactions</a><a class="" href="/sql/">SQL</a><a class="" href="/search/">Search</a><a class="" href="/vectors/">Vectors</a><a class="" href="/blobs/">Blobs</a><a class="" href="/streams/">Streams</a><a class="" href="/server/">Server</a><a class="" href="/clients/">Clients</a><a class="" href="/go-examples/">Go Examples</a><a class="" href="/python-examples/">Python Examples</a><a class="" href="/storage/">Storage</a><a class="" href="/benchmarks/">Benchmarks</a><a class="active" href="/changelog/">Changelog</a></div><button class="nav-toggle" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.5"></path></svg></button></div></nav><div><section class="section">
+  <div class="container">
+    <h2><svg class="section-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Changelog</h2>
+    <p class="section-desc">All notable changes to OxiDB, organized by version.</p>
+
+    <!-- v0.18.0 -->
+    <div class="version-block">
+      <div class="version-header">
+        <h3 class="version-tag">v0.18.0</h3>
+        <span class="version-date">2026-03-05</span>
+        <span class="version-badge latest">latest</span>
+      </div>
+
+      <div class="change-group">
+        <h4 class="change-type added">Added</h4>
+        <ul>
+          <li>
+            <strong>OxiWire binary protocol</strong> -- Custom wire format with 1-byte type tags, 4-byte LE lengths, 8-byte LE numbers. Magic byte <code>0xDB</code>. Replaces MsgPack for all request/response paths.
+            <span class="commit-ref">Encoder + decoder in Rust and Go</span>
+          </li>
+          <li>
+            <strong>.NET EF Core provider</strong> -- Full Entity Framework Core support with LINQ queries, transactions, and both TCP and embedded modes.
+            <span class="commit-ref">d7d5a05</span>
+          </li>
+          <li>
+            <strong>.NET NuGet packages</strong> -- <code>OxiDb.Client.Tcp</code>, <code>OxiDb.Client.Embedded</code>, <code>OxiDb.EntityFrameworkCore</code>.
+            <span class="commit-ref">d7d5a05</span>
+          </li>
+          <li>
+            <strong>Composite index tests</strong> -- 9 subtests covering exact match, prefix match, count, sort, update, delete, aggregate, drop, and triple-field composite indexes in Go.
+          </li>
+          <li>
+            <strong>Parallel OxiWire serialization</strong> -- Result sets >= 5,000 docs are serialized across up to 8 CPU cores. Chunk-based, zero per-doc allocation.
+          </li>
+          <li>
+            <strong>OxiDB vs MongoDB benchmark suite</strong> -- 22 tests across 7 categories. Score: OxiDB 19 -- MongoDB 1.
+          </li>
+          <li>
+            <strong>OxiDB vs PostgreSQL benchmark suite</strong> -- 20 tests comparing document workloads. Score: OxiDB 10 -- PostgreSQL 10.
+            <span class="commit-ref">d7d5a05</span>
+          </li>
+          <li>
+            <strong>OxiDB vs SQLite benchmark</strong> -- 100K document embedded benchmark.
+            <span class="commit-ref">ce8db5f</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="change-group">
+        <h4 class="change-type changed">Changed</h4>
+        <ul>
+          <li>
+            <strong>Aggregation indexed-path threshold</strong> -- Changed from 10% to 50% selectivity. Indexed aggregation path now preferred when candidate set is less than 50% of collection size.
+          </li>
+          <li>
+            <strong>Go client rewritten for OxiWire</strong> -- All requests/responses use OxiWire binary format. MsgPack dependency removed entirely.
+          </li>
+          <li>
+            <strong>Pipeline handler updated</strong> -- Sub-responses decoded from OxiWire and re-encoded for composite pipeline responses.
+          </li>
+        </ul>
+      </div>
+
+      <div class="change-group">
+        <h4 class="change-type removed">Removed</h4>
+        <ul>
+          <li>
+            <strong>MsgPack support</strong> -- Removed from server (Rust), Go client, and all benchmark tests. OxiWire is the sole binary protocol.
+          </li>
+          <li>
+            <strong><code>github.com/vmihailenco/msgpack/v5</code></strong> -- Removed from Go module dependencies.
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- v0.17.0 -->
+    <div class="version-block">
+      <div class="version-header">
+        <h3 class="version-tag">v0.17.0</h3>
+        <span class="version-date">2026-02-23</span>
+      </div>
+
+      <div class="change-group">
+        <h4 class="change-type added">Added</h4>
+        <ul>
+          <li>
+            <strong>LRU document cache</strong> -- Per-collection in-memory cache with configurable capacity. JSON deserialized once, then <code>Arc</code>-refcounted.
+            <span class="commit-ref">0997d8e</span>
+          </li>
+          <li>
+            <strong>Streaming scan for non-indexed finds</strong> -- Avoids loading all documents into memory for large unindexed queries.
+            <span class="commit-ref">39cd803</span>
+          </li>
+          <li>
+            <strong>Lock-free pread</strong> -- Separate read-only file handle uses <code>pread</code> for concurrent reads without locking the write path.
+            <span class="commit-ref">63093a3</span>
+          </li>
+          <li>
+            <strong>Sorted-offset batch reads</strong> -- Indexed finds sort offsets before reading to minimize disk seeks.
+            <span class="commit-ref">63093a3</span>
+          </li>
+          <li>
+            <strong>Zero-decode aggregation</strong> -- Extract only needed fields from raw JSONB, skip full document deserialization.
+            <span class="commit-ref">4a6f696</span>
+          </li>
+          <li>
+            <strong>Batch pread for indexed $match aggregations</strong> -- Combine pread with zero-decode for indexed aggregation paths.
+            <span class="commit-ref">4b610ea</span>
+          </li>
+          <li>
+            <strong>Zero-decode index creation</strong> -- Extract only <code>_id</code> and the indexed field from raw JSONB during index build.
+            <span class="commit-ref">beb3f49</span>
+          </li>
+          <li>
+            <strong>DocIdSet optimization</strong> -- Inline storage for single-document index entries saves ~80 bytes per entry.
+            <span class="commit-ref">4897f86</span>
+          </li>
+          <li>
+            <strong>Zero-decode filter for unindexed scans</strong> -- JSONB keypath extraction avoids full JSON parse on scan.
+            <span class="commit-ref">7b9c639</span>
+          </li>
+          <li>
+            <strong>Parallel segmented scan</strong> -- Large unindexed queries split across CPU cores for parallel processing.
+            <span class="commit-ref">b339e5a</span>
+          </li>
+          <li>
+            <strong>Index-only count for aggregations</strong> -- <code>$group</code> with <code>$sum: 1</code> on indexed fields returns set size without touching documents.
+            <span class="commit-ref">b339e5a</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="change-group">
+        <h4 class="change-type changed">Changed</h4>
+        <ul>
+          <li>
+            <strong>Memory consumption reduced</strong> -- Skip bulk cache during insert, drop unused <code>Value</code> clones, use <code>DocIdSet</code> instead of <code>BTreeSet</code> for single-entry indexes.
+            <span class="commit-ref">4897f86</span>
+          </li>
+          <li>
+            <strong>Streaming I/O throughout</strong> -- Replaced collect-then-process patterns with streaming iterators for finds, aggregations, and index creation.
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- v0.16.0 -->
+    <div class="version-block">
+      <div class="version-header">
+        <h3 class="version-tag">v0.16.0</h3>
+        <span class="version-date">2026-02-23</span>
+      </div>
+
+      <div class="change-group">
+        <h4 class="change-type added">Added</h4>
+        <ul>
+          <li><strong>Core document database engine</strong> -- Append-only storage, WAL with CRC32 checksums, per-collection locking.</li>
+          <li><strong>JSON query language</strong> -- $eq, $ne, $gt, $gte, $lt, $lte, $in, $exists, $regex, $and, $or. Dot notation for nested fields.</li>
+          <li><strong>Update operators</strong> -- $set, $unset, $inc, $mul, $min, $max, $rename, $currentDate, $push, $pull, $addToSet, $pop.</li>
+          <li><strong>Aggregation pipeline</strong> -- $match, $group, $sort, $project, $limit, $skip, $unwind, $addFields, $lookup, $count. Accumulators: $sum, $avg, $min, $max, $count, $first, $last, $push.</li>
+          <li><strong>Single-field, unique, and composite indexes</strong> -- BTreeMap-backed with index-only count and index-backed sort.</li>
+          <li><strong>Full-text search</strong> -- TF-IDF ranking with HTML, XML, JSON, PDF, DOCX, XLSX, and OCR support.</li>
+          <li><strong>Vector search</strong> -- HNSW index with cosine, euclidean, and dot product distance metrics.</li>
+          <li><strong>ACID transactions</strong> -- OCC with 3-phase commit, per-document versioning, deadlock-free sorted locking.</li>
+          <li><strong>SQL support</strong> -- SELECT, INSERT, UPDATE, DELETE, CREATE/DROP INDEX, CREATE/DROP TABLE, JOINs, GROUP BY, aggregate functions.</li>
+          <li><strong>Blob storage</strong> -- S3-style bucket/object API with metadata, ETags, content types.</li>
+          <li><strong>Encryption at rest</strong> -- AES-256-GCM with random 12-byte nonce per document.</li>
+          <li><strong>Zstd compression</strong> -- Level 3, transparent per-document, thread-local context reuse.</li>
+          <li><strong>Change streams</strong> -- Watch collections for insert/update/delete events. Resumable with 4096-event replay buffer.</li>
+          <li><strong>Stored procedures</strong> -- Named multi-step operations with parameter substitution.</li>
+          <li><strong>Scheduled tasks</strong> -- Background job scheduling with enable/disable control.</li>
+          <li><strong>Multi-database support</strong> -- Isolated databases within a single server instance.</li>
+          <li><strong>Backup & restore</strong> -- Compressed full backups with all data, indexes, and metadata.</li>
+          <li><strong>TCP server</strong> -- Length-prefixed JSON over TCP (max 16 MiB). Tokio-based async runtime.</li>
+          <li><strong>SCRAM-SHA-256 authentication</strong> -- Salted challenge-response, no plaintext passwords on wire.</li>
+          <li><strong>RBAC</strong> -- Admin, ReadWrite, Read roles with per-command authorization.</li>
+          <li><strong>TLS/SSL</strong> -- Certificate-based encryption for all traffic.</li>
+          <li><strong>Audit logging</strong> -- GELF format for centralized logging.</li>
+          <li><strong>Raft clustering</strong> -- Multi-node replication via openraft (optional <code>cluster</code> feature flag).</li>
+          <li><strong>Client libraries</strong> -- Python, Go, Julia, .NET (TCP + Embedded), Swift (C FFI), Java/Spring Boot.</li>
+          <li><strong>C FFI</strong> -- <code>oxidb-client-ffi</code> (cdylib) and <code>oxidb-embedded-ffi</code> (staticlib + cdylib) for language bindings.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section></div><!--$--><!--/$--><footer class="footer"><div class="container"><div class="footer-inner"><div class="footer-brand"><span class="logo">Oxi<span>DB</span></span><p>A fast, versatile document database.</p></div><div class="footer-links"><div><h4>Resources</h4><a href="https://crates.io/crates/oxidb">crates.io</a></div><div><h4>Docs</h4><a href="/quickstart/">Quick Start</a><a href="/queries/">Query API</a><a href="/server/">Server</a><a href="/clients/">Client Libraries</a></div></div></div><div class="footer-bottom"><p>OxiDB v0.18.0 -- Built with Rust</p></div></div></footer><script src="/_next/static/chunks/1104cc3c09ef933a.js" id="_R_" async=""></script><script>(self.__next_f=self.__next_f||[]).push([0])</script><script>self.__next_f.push([1,"1:\"$Sreact.fragment\"\n2:I[42724,[\"/_next/static/chunks/22862419c937b92e.js\"],\"default\"]\n3:I[39756,[\"/_next/static/chunks/ff1a16fafef87110.js\",\"/_next/static/chunks/d2be314c3ece3fbe.js\"],\"default\"]\n4:I[37457,[\"/_next/static/chunks/ff1a16fafef87110.js\",\"/_next/static/chunks/d2be314c3ece3fbe.js\"],\"default\"]\n5:I[22016,[\"/_next/static/chunks/22862419c937b92e.js\"],\"\"]\n9:I[68027,[\"/_next/static/chunks/ff1a16fafef87110.js\",\"/_next/static/chunks/d2be314c3ece3fbe.js\"],\"default\"]\n:HL[\"/_next/static/chunks/ece3d7796dc8b52d.css\",\"style\"]\n6:T2a22,"])</script><script>self.__next_f.push([1,"\u003csection class=\"section\"\u003e\n  \u003cdiv class=\"container\"\u003e\n    \u003ch2\u003e\u003csvg class=\"section-icon\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"\u003e\u003ccircle cx=\"12\" cy=\"12\" r=\"10\"/\u003e\u003cpolyline points=\"12 6 12 12 16 14\"/\u003e\u003c/svg\u003e Changelog\u003c/h2\u003e\n    \u003cp class=\"section-desc\"\u003eAll notable changes to OxiDB, organized by version.\u003c/p\u003e\n\n    \u003c!-- v0.18.0 --\u003e\n    \u003cdiv class=\"version-block\"\u003e\n      \u003cdiv class=\"version-header\"\u003e\n        \u003ch3 class=\"version-tag\"\u003ev0.18.0\u003c/h3\u003e\n        \u003cspan class=\"version-date\"\u003e2026-03-05\u003c/span\u003e\n        \u003cspan class=\"version-badge latest\"\u003elatest\u003c/span\u003e\n      \u003c/div\u003e\n\n      \u003cdiv class=\"change-group\"\u003e\n        \u003ch4 class=\"change-type added\"\u003eAdded\u003c/h4\u003e\n        \u003cul\u003e\n          \u003cli\u003e\n            \u003cstrong\u003eOxiWire binary protocol\u003c/strong\u003e -- Custom wire format with 1-byte type tags, 4-byte LE lengths, 8-byte LE numbers. Magic byte \u003ccode\u003e0xDB\u003c/code\u003e. Replaces MsgPack for all request/response paths.\n            \u003cspan class=\"commit-ref\"\u003eEncoder + decoder in Rust and Go\u003c/span\u003e\n          \u003c/li\u003e\n          \u003cli\u003e\n            \u003cstrong\u003e.NET EF Core provider\u003c/strong\u003e -- Full Entity Framework Core support with LINQ queries, transactions, and both TCP and embedded modes.\n            \u003cspan class=\"commit-ref\"\u003ed7d5a05\u003c/span\u003e\n          \u003c/li\u003e\n          \u003cli\u003e\n            \u003cstrong\u003e.NET NuGet packages\u003c/strong\u003e -- \u003ccode\u003eOxiDb.Client.Tcp\u003c/code\u003e, \u003ccode\u003eOxiDb.Client.Embedded\u003c/code\u003e, \u003ccode\u003eOxiDb.EntityFrameworkCore\u003c/code\u003e.\n            \u003cspan class=\"commit-ref\"\u003ed7d5a05\u003c/span\u003e\n          \u003c/li\u003e\n          \u003cli\u003e\n            \u003cstrong\u003eComposite index tests\u003c/strong\u003e -- 9 subtests covering exact match, prefix match, count, sort, update, delete, aggregate, drop, and triple-field composite indexes in Go.\n          \u003c/li\u003e\n          \u003cli\u003e\n            \u003cstrong\u003eParallel OxiWire serialization\u003c/strong\u003e -- Result sets \u003e= 5,000 docs are serialized across up to 8 CPU cores. Chunk-based, zero per-doc allocation.\n          \u003c/li\u003e\n          \u003cli\u003e\n            \u003cstrong\u003eOxiDB vs MongoDB benchmark suite\u003c/strong\u003e -- 22 tests across 7 categories. Score: OxiDB 19 -- MongoDB 1.\n          \u003c/li\u003e\n          \u003cli\u003e\n            \u003cstrong\u003eOxiDB vs PostgreSQL benchmark suite\u003c/strong\u003e -- 20 tests comparing document workloads. Score: OxiDB 10 -- PostgreSQL 10.\n            \u003cspan class=\"commit-ref\"\u003ed7d5a05\u003c/span\u003e\n          \u003c/li\u003e\n          \u003cli\u003e\n            \u003cstrong\u003eOxiDB vs SQLite benchmark\u003c/strong\u003e -- 100K document embedded benchmark.\n            \u003cspan class=\"commit-ref\"\u003ece8db5f\u003c/span\u003e\n          \u003c/li\u003e\n        \u003c/ul\u003e\n      \u003c/div\u003e\n\n      \u003cdiv class=\"change-group\"\u003e\n        \u003ch4 class=\"change-type changed\"\u003eChanged\u003c/h4\u003e\n        \u003cul\u003e\n          \u003cli\u003e\n            \u003cstrong\u003eAggregation indexed-path threshold\u003c/strong\u003e -- Changed from 10% to 50% selectivity. Indexed aggregation path now preferred when candidate set is less than 50% of collection size.\n          \u003c/li\u003e\n          \u003cli\u003e\n            \u003cstrong\u003eGo client rewritten for OxiWire\u003c/strong\u003e -- All requests/responses use OxiWire binary format. MsgPack dependency removed entirely.\n          \u003c/li\u003e\n          \u003cli\u003e\n            \u003cstrong\u003ePipeline handler updated\u003c/strong\u003e -- Sub-responses decoded from OxiWire and re-encoded for composite pipeline responses.\n          \u003c/li\u003e\n        \u003c/ul\u003e\n      \u003c/div\u003e\n\n      \u003cdiv class=\"change-group\"\u003e\n        \u003ch4 class=\"change-type removed\"\u003eRemoved\u003c/h4\u003e\n        \u003cul\u003e\n          \u003cli\u003e\n            \u003cstrong\u003eMsgPack support\u003c/strong\u003e -- Removed from server (Rust), Go client, and all benchmark tests. OxiWire is the sole binary protocol.\n          \u003c/li\u003e\n          \u003cli\u003e\n            \u003cstrong\u003e\u003ccode\u003egithub.com/vmihailenco/msgpack/v5\u003c/code\u003e\u003c/strong\u003e -- Removed from Go module dependencies.\n          \u003c/li\u003e\n        \u003c/ul\u003e\n      \u003c/div\u003e\n    \u003c/div\u003e\n\n    \u003c!-- v0.17.0 --\u003e\n    \u003cdiv class=\"version-block\"\u003e\n      \u003cdiv class=\"version-header\"\u003e\n        \u003ch3 class=\"version-tag\"\u003ev0.17.0\u003c/h3\u003e\n        \u003cspan class=\"version-date\"\u003e2026-02-23\u003c/span\u003e\n      \u003c/div\u003e\n\n      \u003cdiv class=\"change-group\"\u003e\n        \u003ch4 class=\"change-type added\"\u003eAdded\u003c/h4\u003e\n        \u003cul\u003e\n          \u003cli\u003e\n            \u003cstrong\u003eLRU document cache\u003c/strong\u003e -- Per-collection in-memory cache with configurable capacity. JSON deserialized once, then \u003ccode\u003eArc\u003c/code\u003e-refcounted.\n            \u003cspan class=\"commit-ref\"\u003e0997d8e\u003c/span\u003e\n          \u003c/li\u003e\n          \u003cli\u003e\n            \u003cstrong\u003eStreaming scan for non-indexed finds\u003c/strong\u003e -- Avoids loading all documents into memory for large unindexed queries.\n            \u003cspan class=\"commit-ref\"\u003e39cd803\u003c/span\u003e\n          \u003c/li\u003e\n          \u003cli\u003e\n            \u003cstrong\u003eLock-free pread\u003c/strong\u003e -- Separate read-only file handle uses \u003ccode\u003epread\u003c/code\u003e for concurrent reads without locking the write path.\n            \u003cspan class=\"commit-ref\"\u003e63093a3\u003c/span\u003e\n          \u003c/li\u003e\n          \u003cli\u003e\n            \u003cstrong\u003eSorted-offset batch reads\u003c/strong\u003e -- Indexed finds sort offsets before reading to minimize disk seeks.\n            \u003cspan class=\"commit-ref\"\u003e63093a3\u003c/span\u003e\n          \u003c/li\u003e\n          \u003cli\u003e\n            \u003cstrong\u003eZero-decode aggregation\u003c/strong\u003e -- Extract only needed fields from raw JSONB, skip full document deserialization.\n            \u003cspan class=\"commit-ref\"\u003e4a6f696\u003c/span\u003e\n          \u003c/li\u003e\n          \u003cli\u003e\n            \u003cstrong\u003eBatch pread for indexed $match aggregations\u003c/strong\u003e -- Combine pread with zero-decode for indexed aggregation paths.\n            \u003cspan class=\"commit-ref\"\u003e4b610ea\u003c/span\u003e\n          \u003c/li\u003e\n          \u003cli\u003e\n            \u003cstrong\u003eZero-decode index creation\u003c/strong\u003e -- Extract only \u003ccode\u003e_id\u003c/code\u003e and the indexed field from raw JSONB during index build.\n            \u003cspan class=\"commit-ref\"\u003ebeb3f49\u003c/span\u003e\n          \u003c/li\u003e\n          \u003cli\u003e\n            \u003cstrong\u003eDocIdSet optimization\u003c/strong\u003e -- Inline storage for single-document index entries saves ~80 bytes per entry.\n            \u003cspan class=\"commit-ref\"\u003e4897f86\u003c/span\u003e\n          \u003c/li\u003e\n          \u003cli\u003e\n            \u003cstrong\u003eZero-decode filter for unindexed scans\u003c/strong\u003e -- JSONB keypath extraction avoids full JSON parse on scan.\n            \u003cspan class=\"commit-ref\"\u003e7b9c639\u003c/span\u003e\n          \u003c/li\u003e\n          \u003cli\u003e\n            \u003cstrong\u003eParallel segmented scan\u003c/strong\u003e -- Large unindexed queries split across CPU cores for parallel processing.\n            \u003cspan class=\"commit-ref\"\u003eb339e5a\u003c/span\u003e\n          \u003c/li\u003e\n          \u003cli\u003e\n            \u003cstrong\u003eIndex-only count for aggregations\u003c/strong\u003e -- \u003ccode\u003e$group\u003c/code\u003e with \u003ccode\u003e$sum: 1\u003c/code\u003e on indexed fields returns set size without touching documents.\n            \u003cspan class=\"commit-ref\"\u003eb339e5a\u003c/span\u003e\n          \u003c/li\u003e\n        \u003c/ul\u003e\n      \u003c/div\u003e\n\n      \u003cdiv class=\"change-group\"\u003e\n        \u003ch4 class=\"change-type changed\"\u003eChanged\u003c/h4\u003e\n        \u003cul\u003e\n          \u003cli\u003e\n            \u003cstrong\u003eMemory consumption reduced\u003c/strong\u003e -- Skip bulk cache during insert, drop unused \u003ccode\u003eValue\u003c/code\u003e clones, use \u003ccode\u003eDocIdSet\u003c/code\u003e instead of \u003ccode\u003eBTreeSet\u003c/code\u003e for single-entry indexes.\n            \u003cspan class=\"commit-ref\"\u003e4897f86\u003c/span\u003e\n          \u003c/li\u003e\n          \u003cli\u003e\n            \u003cstrong\u003eStreaming I/O throughout\u003c/strong\u003e -- Replaced collect-then-process patterns with streaming iterators for finds, aggregations, and index creation.\n          \u003c/li\u003e\n        \u003c/ul\u003e\n      \u003c/div\u003e\n    \u003c/div\u003e\n\n    \u003c!-- v0.16.0 --\u003e\n    \u003cdiv class=\"version-block\"\u003e\n      \u003cdiv class=\"version-header\"\u003e\n        \u003ch3 class=\"version-tag\"\u003ev0.16.0\u003c/h3\u003e\n        \u003cspan class=\"version-date\"\u003e2026-02-23\u003c/span\u003e\n      \u003c/div\u003e\n\n      \u003cdiv class=\"change-group\"\u003e\n        \u003ch4 class=\"change-type added\"\u003eAdded\u003c/h4\u003e\n        \u003cul\u003e\n          \u003cli\u003e\u003cstrong\u003eCore document database engine\u003c/strong\u003e -- Append-only storage, WAL with CRC32 checksums, per-collection locking.\u003c/li\u003e\n          \u003cli\u003e\u003cstrong\u003eJSON query language\u003c/strong\u003e -- $eq, $ne, $gt, $gte, $lt, $lte, $in, $exists, $regex, $and, $or. Dot notation for nested fields.\u003c/li\u003e\n          \u003cli\u003e\u003cstrong\u003eUpdate operators\u003c/strong\u003e -- $set, $unset, $inc, $mul, $min, $max, $rename, $currentDate, $push, $pull, $addToSet, $pop.\u003c/li\u003e\n          \u003cli\u003e\u003cstrong\u003eAggregation pipeline\u003c/strong\u003e -- $match, $group, $sort, $project, $limit, $skip, $unwind, $addFields, $lookup, $count. Accumulators: $sum, $avg, $min, $max, $count, $first, $last, $push.\u003c/li\u003e\n          \u003cli\u003e\u003cstrong\u003eSingle-field, unique, and composite indexes\u003c/strong\u003e -- BTreeMap-backed with index-only count and index-backed sort.\u003c/li\u003e\n          \u003cli\u003e\u003cstrong\u003eFull-text search\u003c/strong\u003e -- TF-IDF ranking with HTML, XML, JSON, PDF, DOCX, XLSX, and OCR support.\u003c/li\u003e\n          \u003cli\u003e\u003cstrong\u003eVector search\u003c/strong\u003e -- HNSW index with cosine, euclidean, and dot product distance metrics.\u003c/li\u003e\n          \u003cli\u003e\u003cstrong\u003eACID transactions\u003c/strong\u003e -- OCC with 3-phase commit, per-document versioning, deadlock-free sorted locking.\u003c/li\u003e\n          \u003cli\u003e\u003cstrong\u003eSQL support\u003c/strong\u003e -- SELECT, INSERT, UPDATE, DELETE, CREATE/DROP INDEX, CREATE/DROP TABLE, JOINs, GROUP BY, aggregate functions.\u003c/li\u003e\n          \u003cli\u003e\u003cstrong\u003eBlob storage\u003c/strong\u003e -- S3-style bucket/object API with metadata, ETags, content types.\u003c/li\u003e\n          \u003cli\u003e\u003cstrong\u003eEncryption at rest\u003c/strong\u003e -- AES-256-GCM with random 12-byte nonce per document.\u003c/li\u003e\n          \u003cli\u003e\u003cstrong\u003eZstd compression\u003c/strong\u003e -- Level 3, transparent per-document, thread-local context reuse.\u003c/li\u003e\n          \u003cli\u003e\u003cstrong\u003eChange streams\u003c/strong\u003e -- Watch collections for insert/update/delete events. Resumable with 4096-event replay buffer.\u003c/li\u003e\n          \u003cli\u003e\u003cstrong\u003eStored procedures\u003c/strong\u003e -- Named multi-step operations with parameter substitution.\u003c/li\u003e\n          \u003cli\u003e\u003cstrong\u003eScheduled tasks\u003c/strong\u003e -- Background job scheduling with enable/disable control.\u003c/li\u003e\n          \u003cli\u003e\u003cstrong\u003eMulti-database support\u003c/strong\u003e -- Isolated databases within a single server instance.\u003c/li\u003e\n          \u003cli\u003e\u003cstrong\u003eBackup \u0026 restore\u003c/strong\u003e -- Compressed full backups with all data, indexes, and metadata.\u003c/li\u003e\n          \u003cli\u003e\u003cstrong\u003eTCP server\u003c/strong\u003e -- Length-prefixed JSON over TCP (max 16 MiB). Tokio-based async runtime.\u003c/li\u003e\n          \u003cli\u003e\u003cstrong\u003eSCRAM-SHA-256 authentication\u003c/strong\u003e -- Salted challenge-response, no plaintext passwords on wire.\u003c/li\u003e\n          \u003cli\u003e\u003cstrong\u003eRBAC\u003c/strong\u003e -- Admin, ReadWrite, Read roles with per-command authorization.\u003c/li\u003e\n          \u003cli\u003e\u003cstrong\u003eTLS/SSL\u003c/strong\u003e -- Certificate-based encryption for all traffic.\u003c/li\u003e\n          \u003cli\u003e\u003cstrong\u003eAudit logging\u003c/strong\u003e -- GELF format for centralized logging.\u003c/li\u003e\n          \u003cli\u003e\u003cstrong\u003eRaft clustering\u003c/strong\u003e -- Multi-node replication via openraft (optional \u003ccode\u003ecluster\u003c/code\u003e feature flag).\u003c/li\u003e\n          \u003cli\u003e\u003cstrong\u003eClient libraries\u003c/strong\u003e -- Python, Go, Julia, .NET (TCP + Embedded), Swift (C FFI), Java/Spring Boot.\u003c/li\u003e\n          \u003cli\u003e\u003cstrong\u003eC FFI\u003c/strong\u003e -- \u003ccode\u003eoxidb-client-ffi\u003c/code\u003e (cdylib) and \u003ccode\u003eoxidb-embedded-ffi\u003c/code\u003e (staticlib + cdylib) for language bindings.\u003c/li\u003e\n        \u003c/ul\u003e\n      \u003c/div\u003e\n    \u003c/div\u003e\n\n  \u003c/div\u003e\n\u003c/section\u003e"])</script><script>self.__next_f.push([1,"0:{\"P\":null,\"b\":\"o8J6rcqUampktaT-yASiF\",\"c\":[\"\",\"changelog\",\"\"],\"q\":\"\",\"i\":false,\"f\":[[[\"\",{\"children\":[\"changelog\",{\"children\":[\"__PAGE__\",{}]}]},\"$undefined\",\"$undefined\",true],[[\"$\",\"$1\",\"c\",{\"children\":[[[\"$\",\"link\",\"0\",{\"rel\":\"stylesheet\",\"href\":\"/_next/static/chunks/ece3d7796dc8b52d.css\",\"precedence\":\"next\",\"crossOrigin\":\"$undefined\",\"nonce\":\"$undefined\"}],[\"$\",\"script\",\"script-0\",{\"src\":\"/_next/static/chunks/22862419c937b92e.js\",\"async\":true,\"nonce\":\"$undefined\"}]],[\"$\",\"html\",null,{\"lang\":\"en\",\"children\":[\"$\",\"body\",null,{\"children\":[[\"$\",\"$L2\",null,{}],[\"$\",\"$L3\",null,{\"parallelRouterKey\":\"children\",\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$L4\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":[[[\"$\",\"title\",null,{\"children\":\"404: This page could not be found.\"}],[\"$\",\"div\",null,{\"style\":{\"fontFamily\":\"system-ui,\\\"Segoe UI\\\",Roboto,Helvetica,Arial,sans-serif,\\\"Apple Color Emoji\\\",\\\"Segoe UI Emoji\\\"\",\"height\":\"100vh\",\"textAlign\":\"center\",\"display\":\"flex\",\"flexDirection\":\"column\",\"alignItems\":\"center\",\"justifyContent\":\"center\"},\"children\":[\"$\",\"div\",null,{\"children\":[[\"$\",\"style\",null,{\"dangerouslySetInnerHTML\":{\"__html\":\"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}\"}}],[\"$\",\"h1\",null,{\"className\":\"next-error-h1\",\"style\":{\"display\":\"inline-block\",\"margin\":\"0 20px 0 0\",\"padding\":\"0 23px 0 0\",\"fontSize\":24,\"fontWeight\":500,\"verticalAlign\":\"top\",\"lineHeight\":\"49px\"},\"children\":404}],[\"$\",\"div\",null,{\"style\":{\"display\":\"inline-block\"},\"children\":[\"$\",\"h2\",null,{\"style\":{\"fontSize\":14,\"fontWeight\":400,\"lineHeight\":\"49px\",\"margin\":0},\"children\":\"This page could not be found.\"}]}]]}]}]],[]],\"forbidden\":\"$undefined\",\"unauthorized\":\"$undefined\"}],[\"$\",\"footer\",null,{\"className\":\"footer\",\"children\":[\"$\",\"div\",null,{\"className\":\"container\",\"children\":[[\"$\",\"div\",null,{\"className\":\"footer-inner\",\"children\":[[\"$\",\"div\",null,{\"className\":\"footer-brand\",\"children\":[[\"$\",\"span\",null,{\"className\":\"logo\",\"children\":[\"Oxi\",[\"$\",\"span\",null,{\"children\":\"DB\"}]]}],[\"$\",\"p\",null,{\"children\":\"A fast, versatile document database.\"}]]}],[\"$\",\"div\",null,{\"className\":\"footer-links\",\"children\":[[\"$\",\"div\",null,{\"children\":[[\"$\",\"h4\",null,{\"children\":\"Resources\"}],[\"$\",\"a\",null,{\"href\":\"https://crates.io/crates/oxidb\",\"children\":\"crates.io\"}]]}],[\"$\",\"div\",null,{\"children\":[[\"$\",\"h4\",null,{\"children\":\"Docs\"}],[\"$\",\"$L5\",null,{\"href\":\"/quickstart\",\"children\":\"Quick Start\"}],[\"$\",\"$L5\",null,{\"href\":\"/queries\",\"children\":\"Query API\"}],[\"$\",\"$L5\",null,{\"href\":\"/server\",\"children\":\"Server\"}],[\"$\",\"$L5\",null,{\"href\":\"/clients\",\"children\":\"Client Libraries\"}]]}]]}]]}],[\"$\",\"div\",null,{\"className\":\"footer-bottom\",\"children\":[\"$\",\"p\",null,{\"children\":\"OxiDB v0.18.0 -- Built with Rust\"}]}]]}]}]]}]}]]}],{\"children\":[[\"$\",\"$1\",\"c\",{\"children\":[null,[\"$\",\"$L3\",null,{\"parallelRouterKey\":\"children\",\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$L4\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":\"$undefined\",\"forbidden\":\"$undefined\",\"unauthorized\":\"$undefined\"}]]}],{\"children\":[[\"$\",\"$1\",\"c\",{\"children\":[[\"$\",\"div\",null,{\"dangerouslySetInnerHTML\":{\"__html\":\"$6\"}}],null,\"$L7\"]}],{},null,false,false]},null,false,false]},null,false,false],\"$L8\",false]],\"m\":\"$undefined\",\"G\":[\"$9\",[]],\"S\":true}\n"])</script><script>self.__next_f.push([1,"a:I[97367,[\"/_next/static/chunks/ff1a16fafef87110.js\",\"/_next/static/chunks/d2be314c3ece3fbe.js\"],\"OutletBoundary\"]\nb:\"$Sreact.suspense\"\nd:I[97367,[\"/_next/static/chunks/ff1a16fafef87110.js\",\"/_next/static/chunks/d2be314c3ece3fbe.js\"],\"ViewportBoundary\"]\nf:I[97367,[\"/_next/static/chunks/ff1a16fafef87110.js\",\"/_next/static/chunks/d2be314c3ece3fbe.js\"],\"MetadataBoundary\"]\n7:[\"$\",\"$La\",null,{\"children\":[\"$\",\"$b\",null,{\"name\":\"Next.MetadataOutlet\",\"children\":\"$@c\"}]}]\n8:[\"$\",\"$1\",\"h\",{\"children\":[null,[\"$\",\"$Ld\",null,{\"children\":\"$Le\"}],[\"$\",\"div\",null,{\"hidden\":true,\"children\":[\"$\",\"$Lf\",null,{\"children\":[\"$\",\"$b\",null,{\"name\":\"Next.Metadata\",\"children\":\"$L10\"}]}]}],null]}]\n"])</script><script>self.__next_f.push([1,"e:[[\"$\",\"meta\",\"0\",{\"charSet\":\"utf-8\"}],[\"$\",\"meta\",\"1\",{\"name\":\"viewport\",\"content\":\"width=device-width, initial-scale=1\"}]]\n"])</script><script>self.__next_f.push([1,"c:null\n10:[[\"$\",\"title\",\"0\",{\"children\":\"Changelog | OxiDB\"}],[\"$\",\"meta\",\"1\",{\"name\":\"description\",\"content\":\"All notable changes to OxiDB, organized by version.\"}],[\"$\",\"meta\",\"2\",{\"name\":\"keywords\",\"content\":\"database,document database,nosql,embedded database,rust,json,sql,full-text search,vector search,transactions\"}],[\"$\",\"meta\",\"3\",{\"property\":\"og:title\",\"content\":\"OxiDB - Fast Versatile Document Database\"}],[\"$\",\"meta\",\"4\",{\"property\":\"og:description\",\"content\":\"A fast, versatile document database.\"}],[\"$\",\"meta\",\"5\",{\"property\":\"og:url\",\"content\":\"https://oxidb.baltavista.com/\"}],[\"$\",\"meta\",\"6\",{\"property\":\"og:site_name\",\"content\":\"OxiDB\"}],[\"$\",\"meta\",\"7\",{\"property\":\"og:type\",\"content\":\"website\"}],[\"$\",\"meta\",\"8\",{\"name\":\"twitter:card\",\"content\":\"summary\"}],[\"$\",\"meta\",\"9\",{\"name\":\"twitter:title\",\"content\":\"OxiDB - Fast Versatile Document Database\"}],[\"$\",\"meta\",\"10\",{\"name\":\"twitter:description\",\"content\":\"A fast, versatile document database.\"}]]\n"])</script></body></html>

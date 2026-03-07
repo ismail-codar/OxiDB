@@ -1,0 +1,202 @@
+{
+  "version": 3,
+  "pages404": true,
+  "appType": "app",
+  "caseSensitive": false,
+  "basePath": "",
+  "redirects": [
+    {
+      "source": "/:file((?!\\.well-known(?:/.*)?)(?:[^/]+/)*[^/]+\\.\\w+)/",
+      "destination": "/:file",
+      "internal": true,
+      "priority": true,
+      "missing": [
+        {
+          "type": "header",
+          "key": "x-nextjs-data"
+        }
+      ],
+      "statusCode": 308,
+      "regex": "^(?:/((?!\\.well-known(?:/.*)?)(?:[^/]+/)*[^/]+\\.\\w+))/$"
+    },
+    {
+      "source": "/:notfile((?!\\.well-known(?:/.*)?)(?:[^/]+/)*[^/\\.]+)",
+      "destination": "/:notfile/",
+      "internal": true,
+      "priority": true,
+      "statusCode": 308,
+      "regex": "^(?:/((?!\\.well-known(?:/.*)?)(?:[^/]+/)*[^/\\.]+))$"
+    }
+  ],
+  "headers": [],
+  "rewrites": {
+    "beforeFiles": [],
+    "afterFiles": [],
+    "fallback": []
+  },
+  "dynamicRoutes": [],
+  "staticRoutes": [
+    {
+      "page": "/",
+      "regex": "^/(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/(?:/)?$"
+    },
+    {
+      "page": "/_global-error",
+      "regex": "^/_global\\-error(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/_global\\-error(?:/)?$"
+    },
+    {
+      "page": "/_not-found",
+      "regex": "^/_not\\-found(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/_not\\-found(?:/)?$"
+    },
+    {
+      "page": "/aggregation",
+      "regex": "^/aggregation(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/aggregation(?:/)?$"
+    },
+    {
+      "page": "/benchmarks",
+      "regex": "^/benchmarks(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/benchmarks(?:/)?$"
+    },
+    {
+      "page": "/blobs",
+      "regex": "^/blobs(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/blobs(?:/)?$"
+    },
+    {
+      "page": "/changelog",
+      "regex": "^/changelog(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/changelog(?:/)?$"
+    },
+    {
+      "page": "/clients",
+      "regex": "^/clients(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/clients(?:/)?$"
+    },
+    {
+      "page": "/docs",
+      "regex": "^/docs(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/docs(?:/)?$"
+    },
+    {
+      "page": "/downloads",
+      "regex": "^/downloads(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/downloads(?:/)?$"
+    },
+    {
+      "page": "/features",
+      "regex": "^/features(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/features(?:/)?$"
+    },
+    {
+      "page": "/go-examples",
+      "regex": "^/go\\-examples(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/go\\-examples(?:/)?$"
+    },
+    {
+      "page": "/indexes",
+      "regex": "^/indexes(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/indexes(?:/)?$"
+    },
+    {
+      "page": "/python-examples",
+      "regex": "^/python\\-examples(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/python\\-examples(?:/)?$"
+    },
+    {
+      "page": "/queries",
+      "regex": "^/queries(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/queries(?:/)?$"
+    },
+    {
+      "page": "/quickstart",
+      "regex": "^/quickstart(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/quickstart(?:/)?$"
+    },
+    {
+      "page": "/search",
+      "regex": "^/search(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/search(?:/)?$"
+    },
+    {
+      "page": "/server",
+      "regex": "^/server(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/server(?:/)?$"
+    },
+    {
+      "page": "/sql",
+      "regex": "^/sql(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/sql(?:/)?$"
+    },
+    {
+      "page": "/storage",
+      "regex": "^/storage(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/storage(?:/)?$"
+    },
+    {
+      "page": "/streams",
+      "regex": "^/streams(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/streams(?:/)?$"
+    },
+    {
+      "page": "/transactions",
+      "regex": "^/transactions(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/transactions(?:/)?$"
+    },
+    {
+      "page": "/updates",
+      "regex": "^/updates(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/updates(?:/)?$"
+    },
+    {
+      "page": "/vectors",
+      "regex": "^/vectors(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/vectors(?:/)?$"
+    }
+  ],
+  "dataRoutes": [],
+  "rsc": {
+    "header": "rsc",
+    "varyHeader": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+    "prefetchHeader": "next-router-prefetch",
+    "didPostponeHeader": "x-nextjs-postponed",
+    "contentTypeHeader": "text/x-component",
+    "suffix": ".rsc",
+    "prefetchSegmentHeader": "next-router-segment-prefetch",
+    "prefetchSegmentSuffix": ".segment.rsc",
+    "prefetchSegmentDirSuffix": ".segments",
+    "clientParamParsing": false,
+    "dynamicRSCPrerender": false
+  },
+  "rewriteHeaders": {
+    "pathHeader": "x-nextjs-rewritten-path",
+    "queryHeader": "x-nextjs-rewritten-query"
+  }
+}
